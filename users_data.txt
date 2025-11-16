@@ -1,1 +1,2 @@
-Muhammad Afzal,mafzaldev@gmail.com,123456,1,4,4
+Muhammad Afzal,mafzaldev@gmail.com,123456,5,5,5
+Afzal,afx.xd666@gmail.com,123,2,5,5

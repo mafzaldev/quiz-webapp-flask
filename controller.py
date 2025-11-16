@@ -8,12 +8,10 @@ ADMIN_PASSWORD = "12789"
 
 email_list = []
 password_list = []
-wholeCredentials = []
 email = ""
 password = ""
 name = ""
 authentic = ""
-
 
 @app.route("/quiz", methods=["POST", "GET"])
 def quiz():
@@ -33,7 +31,6 @@ def quiz():
     qno = 0
     return render_template("quiz.html", array=quiz)
 
-
 @app.route("/index")
 def home():
 
@@ -46,7 +43,6 @@ def home():
     elif verify(email, password):
         return render_template("user.html", var=authentic)
     return render_template("index.html")
-
 
 @app.route("/onsignup", methods=["POST", "GET"])
 def submit():
@@ -78,13 +74,11 @@ def submit():
 
     return render_template("index.html")
 
-
 @app.route("/onlogin", methods=["POST", "GET"])
 def user_verify():
 
     global email
     global password
-    global wholeCredentials
     global authentic
     email = request.form.get("email")
     password = str(request.form.get("password"))
@@ -95,7 +89,6 @@ def user_verify():
     elif email == ADMIN_EMAIL and password == ADMIN_PASSWORD:
         return render_template("admin.html")
     return render_template("invalid.html")
-
 
 def verify(email, password):
 
@@ -112,13 +105,11 @@ def verify(email, password):
         email_list.append(get_field(users[idx], 1))
         password_list.append(get_field(users[idx], 2))
 
-
     for idx in range(0, len(email_list)):
         if email == email_list[idx] and password == password_list[idx]:
             authentic = get_field(users[idx], 0)
             return True
     return False
-
 
 @app.route("/showall", methods=["POST", "GET"])
 def show_all():
@@ -135,7 +126,6 @@ def show_all():
         scores_list.append(user_score)
 
     return render_template("showall.html", list=scores_list)
-
 
 @app.route("/addquestion", methods=["POST", "GET"])
 def add_question():
@@ -164,7 +154,6 @@ def add_question():
     questions_file.close()
     return render_template("admin.html")
 
-
 @app.route("/submit", methods=["POST", "GET"])
 def submit_quiz():
 
@@ -187,7 +176,6 @@ def submit_quiz():
     for idx in range(0, len(quiz)):
         mcq = "mcq" + str(idx + 1)
         attempts.append(request.form.get(mcq))
-
 
     for idx in range(0, len(quiz)):
         if quiz[idx].correct == attempts[idx]:
@@ -220,11 +208,9 @@ def submit_quiz():
 
     return render_template("user.html")
 
-
 @app.route("/login", methods=["POST", "GET"])
 def validation():
     return render_template("login.html")
-
 
 @app.route("/show", methods=["POST", "GET"])
 def results():
@@ -245,26 +231,21 @@ def results():
 
     return render_template("result.html", var1=score, var2=attempts)
 
-
 @app.route("/register", methods=["POST", "GET"])
 def register():
     return render_template("register.html")
-
 
 @app.route("/quizstrt", methods=["POST", "GET"])
 def strt():
     return render_template("quizstrt.html")
 
-
 @app.route("/contact", methods=["POST", "GET"])
 def get_social():
     return render_template("contact.html")
 
-
 @app.route("/add", methods=["POST", "GET"])
 def add():
     return render_template("addques.html")
-
 
 @app.route("/logout", methods=["POST", "GET"])
 def logout():
